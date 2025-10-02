@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Stock Analysis Dashboard</h1>
+            <p class="header-subtitle">Real-time stock analysis and portfolio tracking</p>
+        </header>
+
+        <div class="input-section">
+            <div class="stock-input-container">
+                <input 
+                    type="text" 
+                    id="stockInput" 
+                    class="form-control stock-input" 
+                    placeholder="Enter stock ticker (e.g., TCS, AAPL, MSFT)"
+                    autocomplete="off"
+                >
+                <button id="addStockBtn" class="btn btn--primary add-stock-btn">Add Stock</button>
+            </div>
+            
+            <div class="quick-add-section">
+                <h3>Quick Add Popular Stocks:</h3>
+                <div class="quick-add-buttons">
+                    <button class="btn btn--secondary btn--sm quick-add-btn" data-ticker="TCS">TCS</button>
+                    <button class="btn btn--secondary btn--sm quick-add-btn" data-ticker="INFY">INFY</button>
+                    <button class="btn btn--secondary btn--sm quick-add-btn" data-ticker="AAPL">AAPL</button>
+                    <button class="btn btn--secondary btn--sm quick-add-btn" data-ticker="MSFT">MSFT</button>
+                </div>
+            </div>
+
+            <div id="messageContainer" class="message-container hidden"></div>
+        </div>
+
+        <div class="portfolio-section">
+            <div class="portfolio-stats">
+                <div class="stat-card">
+                    <h4>Total Stocks</h4>
+                    <span id="totalStocks" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Portfolio Value</h4>
+                    <span id="portfolioValue" class="stat-value">$0</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Average Return</h4>
+                    <span id="averageReturn" class="stat-value">0.00%</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Risk Level</h4>
+                    <span id="riskLevel" class="stat-value risk-low">Low</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stocks-grid" id="stocksGrid">
+            <!-- Stock cards will be dynamically added here -->
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <h3>No stocks added yet</h3>
+            <p>Enter a stock ticker above to start analyzing stocks</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
